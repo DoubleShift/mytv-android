@@ -97,9 +97,9 @@ fun PortraitVideoOverlay(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Brush.verticalGradient(listOf(videoOverlay.scrim.copy(alpha = 0.72f), videoOverlay.scrim.copy(alpha = 0f))))
-                    .padding(horizontal = 4.dp, vertical = 4.dp),
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 PortraitIconButton(
                     imageVector = Filled.ArrowBack,
@@ -130,9 +130,9 @@ fun PortraitVideoOverlay(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(Brush.verticalGradient(listOf(videoOverlay.scrim.copy(alpha = 0f), videoOverlay.scrim.copy(alpha = 0.78f))))
-                    .padding(start = 4.dp, end = 4.dp, top = 32.dp, bottom = 4.dp),
+                    .padding(start = 12.dp, end = 12.dp, top = 32.dp, bottom = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 PortraitIconButton(
                     imageVector = Filled.ChevronLeft,

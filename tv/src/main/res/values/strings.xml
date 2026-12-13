@@ -1064,6 +1064,9 @@
     <string name="ui_portrait_recent">最近观看</string>
     <string name="ui_portrait_search_tip">输入频道名或拼音首字母</string>
     <string name="ui_portrait_favorites_empty_hint">还没有收藏的频道，长按任意频道即可收藏</string>
+    <!-- 竖屏播放器报错卡 -->
+    <string name="ui_portrait_playback_failed">播放失败</string>
+    <string name="ui_portrait_play_error_hint">请尝试切换线路或返回</string>
     <!-- 竖屏设置页 -->
     <string name="ui_portrait_about_group_project">项目</string>
     <string name="ui_portrait_about_group_device">设备</string>

@@ -336,7 +336,7 @@ private fun PlayerErrorCard(videoPlayerState: VideoPlayerState) {
                     modifier = Modifier.size(22.dp),
                     tint = colors.error,
                 )
-                Text(text = "播放失败", style = MaterialTheme.typography.titleMediumEmphasized)
+                Text(text = stringResource(R.string.ui_portrait_playback_failed), style = MaterialTheme.typography.titleMediumEmphasized)
             }
             Text(
                 text = error,
@@ -346,7 +346,7 @@ private fun PlayerErrorCard(videoPlayerState: VideoPlayerState) {
             detail?.let { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
             getErrorCodeDesc(error)?.let { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
             Text(
-                text = "请尝试切换线路或返回",
+                text = stringResource(R.string.ui_portrait_play_error_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onSurfaceVariant,
             )
@@ -506,14 +506,16 @@ private fun NowPlayingCard(
                     // M3E 切换按钮：未选圆形描边，选中收成方圆并填 primary；按下收到 8dp（圆角过渡由 PortraitPressable 处理）
                     PortraitIconButton(
                         imageVector = if (isFavorite) Filled.Favorite else Outlined.Favorite,
-                        contentDescription = null,
+                        contentDescription = stringResource(
+                            if (isFavorite) R.string.ui_channel_info_favorited else R.string.ui_favorites_action_remove,
+                        ),
                         onClick = onToggleFavorite,
-                        size = 40.dp,
+                        size = 48.dp,
                         iconSize = 20.dp,
                         color = if (isFavorite) colors.primary else Color.Transparent,
                         contentColor = if (isFavorite) colors.onPrimary else colors.onSurfaceVariant,
                         border = if (isFavorite) null else BorderStroke(1.dp, colors.outlineVariant),
-                        corners = Corners.all(if (isFavorite) 12.dp else 20.dp),
+                        corners = Corners.all(if (isFavorite) 14.dp else 24.dp),
                         pressedCorners = Corners.all(8.dp),
                     )
                 }

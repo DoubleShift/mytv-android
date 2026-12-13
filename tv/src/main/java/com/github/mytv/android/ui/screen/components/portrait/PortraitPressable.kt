@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -143,6 +145,7 @@ fun PortraitPressable(
                     shape = shapeProvider()
                     clip = true
                 }
+                .semantics { role = Role.Button }
                 .drawBehind { drawRect(animatedColor) }
                 .then(if (border != null) Modifier.border(border, borderShape) else Modifier)
                 .handleKeyEvents(

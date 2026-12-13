@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.github.mytv.core.designsystem.Icon.Filled
 
 /**
- * Filter chip 规格：32dp 高、8dp 圆角（按下 12dp）；选中 secondaryContainer + 18dp 勾。
+ * Filter chip 规格：44dp 高（满足 48dp 触控建议的低限）、10dp 圆角（按下 14dp）；选中 secondaryContainer + 18dp 勾。
  * 未选用实底（Elevated 变体的做法）而不是描边：底下是主题背景图，细描边加灰字在图上看不清。
  */
 @Composable
@@ -36,9 +36,9 @@ fun PortraitFilterChip(
 ) {
     val colors = MaterialTheme.colorScheme
     PortraitPressable(
-        modifier = modifier.height(32.dp),
-        corners = Corners.all(8.dp),
-        pressedCorners = Corners.all(12.dp),
+        modifier = modifier.height(44.dp),
+        corners = Corners.all(10.dp),
+        pressedCorners = Corners.all(14.dp),
         color = if (selected) colors.secondaryContainer else portraitContainerColor(),
         contentColor = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
         onClick = onClick,
@@ -74,7 +74,7 @@ fun PortraitChipRow(
         modifier = modifier.fillMaxWidth(),
         state = listState,
         contentPadding = PaddingValues(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         itemsIndexed(labels) { index, label ->
             PortraitFilterChip(
