@@ -21,17 +21,18 @@ if (keystorePropertiesFile.exists()) {
 }
 
 
+val localKeystore = rootProject.file("keystore.jks")
+val userKeystore = project.file(
+    System.getenv("KEYSTORE") ?: keystoreProperties.getProperty("storeFile")
+    ?: "keystore.jks"
+)
+
+
 android {
     namespace = "com.github.mytv.android"
     compileSdk = libs.versions.compileSdk.get().toInt()
 
     signingConfigs {
-        val localKeystore = rootProject.file("keystore.jks")
-        val userKeystore = project.file(
-            System.getenv("KEYSTORE") ?: keystoreProperties.getProperty("storeFile")
-            ?: "keystore.jks"
-        )
-
         create("release") {
             storeFile = if (userKeystore.exists()) userKeystore else localKeystore
             storePassword = System.getenv("KEYSTORE_PASSWORD")
@@ -74,7 +75,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = signingConfigs.getByName("release")
+            // fork 无签名 secrets 时回退到默认 debug keystore，保证 debug 包可构建
+            signingConfig = if (userKeystore.exists() || localKeystore.exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
     splits {
